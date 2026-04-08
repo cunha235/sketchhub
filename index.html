@@ -282,6 +282,14 @@
             margin-bottom: 0.5rem;
         }
 
+        .card-author {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+            font-style: italic;
+        }
+
         .card-title {
             font-family: 'Playfair Display', serif;
             font-size: 1.25rem;
@@ -422,6 +430,12 @@
             font-family: 'Playfair Display', serif;
             font-size: 2rem;
             margin-bottom: 1rem;
+        }
+
+        .modal-author {
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
         }
 
         .modal-meta {
@@ -956,6 +970,7 @@
             <img class="modal-image" id="modal-image" src="" alt="Referência">
             <div class="modal-body">
                 <h3 class="modal-title" id="modal-title">Título</h3>
+                <p class="modal-author" id="modal-author">Por: Autor</p>
                 <div class="modal-meta">
                     <span class="modal-tag" id="modal-category">Categoria</span>
                     <span class="modal-tag">📌 Referência</span>
@@ -979,6 +994,7 @@
 
     <script>
         // Banco de dados de ideias com imagens reais de referência
+        // NOVA IDEIA ADICIONADA: Campo de Girassóis da Leonor (ID: 16)
         const drawingIdeas = [
             {
                 id: 1,
@@ -987,6 +1003,7 @@
                 description: 'Estudo de poses expressivas e movimento. Ideal para praticar anatomia e linha de ação.',
                 image: 'https://kimi-web-img.moonshot.cn/img/cdna.artstation.com/689515da8b1fddb5d880d46727b8a047a0003d52.jpg',
                 tip: 'Comece com linhas de ação simples antes de adicionar volume. Use referências de dança ou esportes.',
+                author: 'SketchHub',
                 height: 'tall'
             },
             {
@@ -996,6 +1013,7 @@
                 description: 'Mãos em diferentes posições e gestos. Um dos desafios mais importantes para qualquer artista.',
                 image: 'https://kimi-web-img.moonshot.cn/img/www.artfulideasclassroom.com/55055910001119c86993ea8c408b2401133b3494.jpg',
                 tip: 'Divida a mão em formas básicas: retângulo para a palma, cilindros para dedos.',
+                author: 'SketchHub',
                 height: 'tall'
             },
             {
@@ -1005,6 +1023,7 @@
                 description: 'Composição clássica com diferentes texturas e formas orgânicas. Excelente para treinar sombras.',
                 image: 'https://kimi-web-img.moonshot.cn/img/trendyartideas.com/77cfc7d1ed1681f3174dffefdc8748430ee5145f.jpg',
                 tip: 'Observe como a luz cria sombras suaves nas formas redondas. Use graduação de tons.',
+                author: 'SketchHub',
                 height: 'medium'
             },
             {
@@ -1014,6 +1033,7 @@
                 description: 'Crie um personagem de fantasia com roupas detalhadas e acessórios únicos.',
                 image: 'https://kimi-web-img.moonshot.cn/img/images.squarespace-cdn.com/0bedc45a30c579197e9fd6497da29d4972aaa130.jpg',
                 tip: 'Pense na história do personagem antes de desenhar. Cada elemento visual deve contar algo.',
+                author: 'SketchHub',
                 height: 'medium'
             },
             {
@@ -1023,6 +1043,7 @@
                 description: 'Estudo rápido de gestos e movimentos das mãos. Foque na essência, não nos detalhes.',
                 image: 'https://kimi-web-img.moonshot.cn/img/cms-assets.tutsplus.com/eef387c1a4cd0537e63f391ee3e485234e4c6d9d.jpg',
                 tip: 'Use formas simples e linhas fluidas. Capture o movimento em 30 segundos.',
+                author: 'SketchHub',
                 height: 'medium'
             },
             {
@@ -1032,6 +1053,7 @@
                 description: 'Desenho detalhado de plantas com anotações. Estilo clássico de naturalistas.',
                 image: 'https://kimi-web-img.moonshot.cn/img/drawbotanical.com/04c2ae6bb0a1798015fe6b9e078cc8e8c66e6370.jpg',
                 tip: 'Use uma lupa para observar detalhes. Técnicas de pontilhismo funcionam bem para texturas.',
+                author: 'SketchHub',
                 height: 'tall'
             },
             {
@@ -1041,6 +1063,7 @@
                 description: 'Rostos com diferentes emoções e personalidades. Pratique a comunicação através dos traços.',
                 image: 'https://kimi-web-img.moonshot.cn/img/cdnb.artstation.com/fc5d900e88e43bcbb623d7583fd38f1a1fd8d3dd.jpg',
                 tip: 'Foque nos olhos e sobrancelhas - são os principais indicadores de emoção.',
+                author: 'SketchHub',
                 height: 'medium'
             },
             {
@@ -1050,6 +1073,7 @@
                 description: 'Cidade vista de cima com perspectiva de três pontos de fuga. Desafio avançado de arquitetura.',
                 image: 'https://kimi-web-img.moonshot.cn/img/images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/76bdf8f473bbba2026acc2e6ccdfa8621a469a16.jpg',
                 tip: 'Estabeleça o horizonte e os pontos de fuga antes de começar. Use régua para linhas retas.',
+                author: 'SketchHub',
                 height: 'tall'
             },
             {
@@ -1059,6 +1083,7 @@
                 description: 'Estudo botânico de uma flor com pétalas delicadas e cores vibrantes.',
                 image: 'https://kimi-web-img.moonshot.cn/img/drawbotanical.com/19d45a26da9a6a02a093efba87849e2fbc71086d.jpg',
                 tip: 'Trabalhe em camadas, começando pelos tons mais claros. Deixe o branco do papel para highlights.',
+                author: 'SketchHub',
                 height: 'medium'
             },
             {
@@ -1068,6 +1093,7 @@
                 description: 'Guia visual das proporções e estrutura óssea da mão humana.',
                 image: 'https://kimi-web-img.moonshot.cn/img/celcliptipsprod.s3-ap-northeast-1.amazonaws.com/7b63114962b229e6e3aefea30ca9360b59454f8b',
                 tip: 'A palma tem aproximadamente a mesma altura que o comprimento do dedo médio.',
+                author: 'SketchHub',
                 height: 'medium'
             },
             {
@@ -1077,6 +1103,7 @@
                 description: 'Arranjo tradicional com frutas, tecido e recipientes. Estudo de texturas contrastantes.',
                 image: 'https://kimi-web-img.moonshot.cn/img/spcdn.shortpixel.ai/44e5ebbaa68c34ff0f6141338b9ed0ee3e72a33e.jpg',
                 tip: 'Preste atenção nas reflexões nos objetos brilhantes e nas sombras projetadas.',
+                author: 'SketchHub',
                 height: 'medium'
             },
             {
@@ -1086,6 +1113,7 @@
                 description: 'Design de personagem masculino com elementos de fantasia e acessórios mágicos.',
                 image: 'https://kimi-web-img.moonshot.cn/img/cdnb.artstation.com/fdd08661dd2e280379b01620f0c5704637c99ecd.jpg',
                 tip: 'Varie a silhueta para criar interesse visual. Contraste entre formas largas e estreitas.',
+                author: 'SketchHub',
                 height: 'tall'
             },
             {
@@ -1095,6 +1123,7 @@
                 description: 'Retrato realista de um tigre com foco na textura da pelagem e olhos expressivos.',
                 image: 'https://kimi-web-img.moonshot.cn/img/www.alanmhunt.com/efafec70862c6cbb39a58b476b68eaf1abc9ea63.jpg',
                 tip: 'Use lápis com pontas diferentes para criar a textura do pelo. Trabalhe do fundo para frente.',
+                author: 'SketchHub',
                 height: 'medium'
             },
             {
@@ -1104,6 +1133,7 @@
                 description: 'Composição de dois pandas comendo bambu. Contraste interessante entre preto e branco.',
                 image: 'https://kimi-web-img.moonshot.cn/img/wildlifeartstore.b-cdn.net/4aa47f07664e3e6079e8ad637a30dbb43740a3a3.jpg',
                 tip: 'Aproveite o contraste natural dos pandas. Use borracha como ferramenta de desenho para pelos brancos.',
+                author: 'SketchHub',
                 height: 'medium'
             },
             {
@@ -1113,6 +1143,18 @@
                 description: 'Estudo de rosto feminino com técnicas de sombreamento suave e detalhes precisos.',
                 image: 'https://kimi-web-img.moonshot.cn/img/www.shutterstock.com/8c77df0e5ae96da9e1cba2426376da9293ffafd0.jpg',
                 tip: 'Mantenha os lábios suaves e os olhos brilhantes. Use esfuminho para pele suave.',
+                author: 'SketchHub',
+                height: 'medium'
+            },
+            // NOVA IDEIA DA LEONOR - ADICIONADA AQUI
+            {
+                id: 16,
+                category: 'nature',
+                title: 'Campo de Girassóis ao Pôr do Sol',
+                description: 'Um campo com profundidade cheio de girassóis e com o pôr do sol por trás. Cores quentes e atmosfera dourada.',
+                image: 'https://kimi-web-img.moonshot.cn/img/static.vecteezy.com/7ffa1c21bc86b35ceec5dda3accdf429c9256687.jpeg',
+                tip: 'Trabalhe a perspetiva fazendo os girassóis diminuírem de tamanho. Use tons quentes (laranja, amarelo, vermelho) para o céu e contraluz para as silhuetas.',
+                author: 'Leonor',
                 height: 'medium'
             }
         ];
@@ -1163,6 +1205,7 @@
                     </div>
                     <div class="card-content">
                         <span class="card-category">${getCategoryName(idea.category)}</span>
+                        ${idea.author !== 'SketchHub' ? `<span class="card-author">Por: ${idea.author}</span>` : ''}
                         <h3 class="card-title">${idea.title}</h3>
                         <p class="card-description">${idea.description}</p>
                         <div class="card-actions">
@@ -1225,6 +1268,7 @@
             
             document.getElementById('modal-image').src = idea.image;
             document.getElementById('modal-title').textContent = idea.title;
+            document.getElementById('modal-author').textContent = idea.author !== 'SketchHub' ? `Por: ${idea.author} 💡` : 'Por: SketchHub';
             document.getElementById('modal-category').textContent = getCategoryName(idea.category);
             document.getElementById('modal-description').textContent = idea.description;
             document.getElementById('modal-tip').textContent = idea.tip;
