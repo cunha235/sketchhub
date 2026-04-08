@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SketchHub - Ideias para Desenhos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2d2d2d;
+            --accent: #e60023;
+            --accent-hover: #ad081b;
+            --bg: #f7f5f0;
+            --card-bg: #ffffff;
+            --text: #333333;
+            --text-light: #666666;
+            --border: #e0e0e0;
+            --shadow: rgba(0, 0, 0, 0.08);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo::before {
+            content: "📌";
+            font-size: 1.5rem;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(230, 0, 35, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 4rem 0;
+            text-align: center;
+            background: linear-gradient(135deg, #f7f5f0 0%, #e8e6e1 100%);
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        /* Masonry Grid Layout - Estilo Pinterest */
+        .ideas-section {
+            padding: 2rem 0;
+            column-count: 3;
+            column-gap: 1.5rem;
+        }
+
+        @media (max-width: 1024px) {
+            .ideas-section {
+                column-count: 2;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .ideas-section {
+                column-count: 1;
+            }
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary);
+            column-span: all;
+        }
+
+        /* Filter Tabs */
+        .filter-section {
+            padding: 2rem 0;
+            background: white;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 80px;
+            z-index: 50;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .filter-tab {
+            padding: 0.5rem 1.5rem;
+            border: 2px solid var(--border);
+            background: white;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .filter-tab:hover, .filter-tab.active {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: rgba(230, 0, 35, 0.05);
+        }
+
+        /* Idea Card - Estilo Pinterest */
+        .idea-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-bottom: 1.5rem;
+            break-inside: avoid;
+            position: relative;
+        }
+
+        .idea-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+        }
+
+        .card-image-container {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.3s;
+        }
+
+        .idea-card:hover .card-image {
+            transform: scale(1.05);
+        }
+
+        .card-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.4);
+            opacity: 0;
+            transition: opacity 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .idea-card:hover .card-overlay {
+            opacity: 1;
+        }
+
+        .overlay-btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: transform 0.2s;
+        }
+
+        .overlay-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .btn-view {
+            background: white;
+            color: var(--primary);
+        }
+
+        .btn-save {
+            background: var(--accent);
+            color: white;
+        }
+
+        .card-content {
+            padding: 1rem;
+        }
+
+        .card-category {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: rgba(230, 0, 35, 0.1);
+            color: var(--accent);
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+            line-height: 1.3;
+        }
+
+        .card-description {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 0.75rem;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 0.5rem;
+            padding-top: 0.75rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .btn-small {
+            padding: 0.4rem 1rem;
+            font-size: 0.8rem;
+            border-radius: 20px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            flex: 1;
+            justify-content: center;
+        }
+
+        .btn-reference {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-reference:hover {
+            background: #1a1a1a;
+        }
+
+        .btn-complete {
+            background: #e9e9e9;
+            color: var(--text);
+        }
+
+        .btn-complete:hover {
+            background: #ddd;
+        }
+
+        .btn-complete.completed {
+            background: #4caf50;
+            color: white;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            max-width: 900px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(0,0,0,0.6);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            transition: background 0.3s;
+        }
+
+        .modal-close:hover {
+            background: rgba(0,0,0,0.9);
+        }
+
+        .modal-image {
+            width: 100%;
+            height: auto;
+            max-height: 500px;
+            object-fit: contain;
+            background: #f5f5f5;
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .modal-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .modal-meta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .modal-tag {
+            padding: 0.25rem 0.75rem;
+            background: #f0f0f0;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        /* Upload Section */
+        .upload-section {
+            background: white;
+            padding: 4rem 0;
+            display: none;
+        }
+
+        .upload-section.active {
+            display: block;
+        }
+
+        .upload-container {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .upload-area {
+            border: 3px dashed var(--border);
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            margin-top: 2rem;
+            transition: all 0.3s;
+            cursor: pointer;
+            background: #fafafa;
+        }
+
+        .upload-area:hover, .upload-area.dragover {
+            border-color: var(--accent);
+            background: rgba(230, 0, 35, 0.02);
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .upload-text {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        .upload-input {
+            display: none;
+        }
+
+        /* Profile Section */
+        .profile-section {
+            padding: 4rem 0;
+            display: none;
+        }
+
+        .profile-section.active {
+            display: block;
+        }
+
+        .profile-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            background: var(--accent);
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .profile-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 1.5rem;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .stat-label {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .gallery-grid {
+            column-count: 3;
+            column-gap: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .gallery-grid {
+                column-count: 2;
+            }
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+            break-inside: avoid;
+            box-shadow: 0 2px 10px var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.02);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white;
+            padding: 1rem;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .delete-btn {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background: rgba(230, 0, 35, 0.9);
+            color: white;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 1.2rem;
+        }
+
+        .gallery-item:hover .delete-btn {
+            opacity: 1;
+        }
+
+        /* Recommend Section */
+        .recommend-section {
+            padding: 4rem 0;
+            background: white;
+            display: none;
+        }
+
+        .recommend-section.active {
+            display: block;
+        }
+
+        .recommend-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #f9f9f9;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-hint {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-top: 0.25rem;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--primary);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            transform: translateX(400px);
+            transition: transform 0.3s;
+            z-index: 2000;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-light);
+            grid-column: 1 / -1;
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Pinterest-style Save Button */
+        .save-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 5;
+        }
+
+        .idea-card:hover .save-btn {
+            opacity: 1;
+        }
+
+        .save-btn.saved {
+            background: #333;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .profile-stats {
+                gap: 1.5rem;
+            }
+            
+            .modal-content {
+                margin: 1rem;
+            }
+            
+            .nav-buttons {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.8rem;
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">SketchHub</div>
+                <div class="nav-buttons">
+                    <button class="btn btn-secondary" onclick="showSection('ideas')">Explorar</button>
+                    <button class="btn btn-secondary" onclick="showSection('upload')">Criar</button>
+                    <button class="btn btn-secondary" onclick="showSection('recommend')">Sugerir</button>
+                    <button class="btn btn-primary" onclick="showSection('profile')">Perfil</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="container">
+            <h1>Encontre Inspiração para Desenhar</h1>
+            <p>Descubra ideias criativas, salve referências visuais e construa seu portfólio artístico.</p>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="filter-section">
+        <div class="container">
+            <div class="filter-tabs">
+                <button class="filter-tab active" onclick="filterIdeas('all')">Tudo</button>
+                <button class="filter-tab" onclick="filterIdeas('character')">Personagens</button>
+                <button class="filter-tab" onclick="filterIdeas('anatomy')">Anatomia</button>
+                <button class="filter-tab" onclick="filterIdeas('nature')">Natureza</button>
+                <button class="filter-tab" onclick="filterIdeas('objects')">Objetos</button>
+                <button class="filter-tab" onclick="filterIdeas('architecture')">Arquitetura</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ideas Section - Estilo Pinterest Masonry -->
+    <section class="ideas-section container" id="ideas-section">
+        <h2 class="section-title">Ideias em Alta</h2>
+        <div id="ideas-container">
+            <!-- Cards serão injetados via JavaScript -->
+        </div>
+    </section>
+
+    <!-- Upload Section -->
+    <section class="upload-section" id="upload-section">
+        <div class="container">
+            <div class="upload-container">
+                <h2 class="section-title">Compartilhar Desenho</h2>
+                <p style="color: var(--text-light); margin-bottom: 1rem;">Adicione sua criação ao portfólio</p>
+                
+                <div class="upload-area" id="upload-area" onclick="document.getElementById('file-input').click()">
+                    <div class="upload-icon">📤</div>
+                    <div class="upload-text">
+                        <strong>Clique para fazer upload</strong><br>
+                        ou arraste e solte
+                    </div>
+                    <p style="font-size: 0.85rem; color: #999; margin-top: 0.5rem;">JPG, PNG até 10MB</p>
+                    <input type="file" id="file-input" class="upload-input" accept="image/*" onchange="handleFileSelect(event)">
+                </div>
+
+                <div id="upload-preview" style="margin-top: 2rem; display: none;">
+                    <img id="preview-image" style="max-width: 100%; border-radius: 15px; box-shadow: 0 4px 20px var(--shadow);">
+                    <div style="margin-top: 1.5rem;">
+                        <input type="text" id="drawing-title" placeholder="Adicione um título" style="padding: 0.75rem; width: 100%; max-width: 300px; border: 2px solid var(--border); border-radius: 10px; margin-bottom: 1rem; font-size: 1rem;">
+                        <br>
+                        <button class="btn btn-primary" onclick="saveDrawing()" style="padding: 0.75rem 2rem;">Guardar no Perfil</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recommend Section -->
+    <section class="recommend-section" id="recommend-section">
+        <div class="container">
+            <h2 class="section-title">Sugerir Ideia de Desenho</h2>
+            <p style="text-align: center; color: var(--text-light); margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+                Tens uma ideia incrível para um desenho? Partilha connosco e podemos adicioná-la à coleção!
+            </p>
+            
+            <form class="recommend-form" action="https://formsubmit.co/l6235779@gmail.com" method="POST">
+                <input type="hidden" name="_subject" value="Nova Recomendação - SketchHub">
+                <input type="hidden" name="_template" value="table">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_next" value="" id="form-return-url">
+                
+                <div class="form-group">
+                    <label for="rec-nome">Nome *</label>
+                    <input type="text" id="rec-nome" name="nome" required placeholder="O teu nome ou nickname">
+                </div>
+                
+                <div class="form-group">
+                    <label for="rec-titulo">Título da Ideia *</label>
+                    <input type="text" id="rec-titulo" name="titulo_ideia" required placeholder="Ex: Gato a tocar piano steampunk">
+                </div>
+                
+                <div class="form-group">
+                    <label for="rec-categoria">Categoria *</label>
+                    <select id="rec-categoria" name="categoria" required>
+                        <option value="">Seleciona uma categoria...</option>
+                        <option value="character">Personagem</option>
+                        <option value="anatomy">Anatomia</option>
+                        <option value="nature">Natureza</option>
+                        <option value="objects">Objetos</option>
+                        <option value="architecture">Arquitetura</option>
+                        <option value="fantasy">Fantasia</option>
+                        <option value="abstract">Abstrato</option>
+                        <option value="outro">Outro</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="rec-descricao">Descrição da Ideia *</label>
+                    <textarea id="rec-descricao" name="descricao" rows="4" required placeholder="Descreve a ideia com detalhes. O que deve ser desenhado? Estilo sugerido?"></textarea>
+                    <p class="form-hint">Quanto mais detalhes, melhor!</p>
+                </div>
+                
+                <div class="form-group">
+                    <label for="rec-referencia">Link de referência (opcional)</label>
+                    <input type="url" id="rec-referencia" name="referencia" placeholder="https://pinterest.com/... ou https://artstation.com/...">
+                    <p class="form-hint">Imagem ou exemplo que ajude a entender a ideia</p>
+                </div>
+                
+                <div class="form-group">
+                    <label for="rec-dica">Dica técnica (opcional)</label>
+                    <input type="text" id="rec-dica" name="dica" placeholder="Ex: Usar perspectiva de 2 pontos de fuga">
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem; font-size: 1.1rem;">
+                    Enviar Sugestão 📧
+                </button>
+                
+                <p style="text-align: center; margin-top: 1rem; font-size: 0.85rem; color: var(--text-light);">
+                    Receberás uma cópia no teu email (se indicares acima)
+                </p>
+            </form>
+        </div>
+    </section>
+
+    <!-- Profile Section -->
+    <section class="profile-section" id="profile-section">
+        <div class="container">
+            <div class="profile-header">
+                <div class="profile-avatar">A</div>
+                <h2 class="profile-name">Artista</h2>
+                <p style="color: var(--text-light);">Membro desde 2026</p>
+                
+                <div class="profile-stats">
+                    <div class="stat">
+                        <div class="stat-value" id="total-drawings">0</div>
+                        <div class="stat-label">Desenhos</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="saved-ideas">0</div>
+                        <div class="stat-label">Salvos</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="completed-challenges">0</div>
+                        <div class="stat-label">Concluídos</div>
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 1.5rem;">Meu Portfólio</h3>
+            
+            <div class="gallery-grid" id="gallery-grid">
+                <!-- Gallery items -->
+            </div>
+            
+            <div id="empty-state" class="empty-state">
+                <div class="empty-state-icon">🎨</div>
+                <h3>Ainda não tem desenhos</h3>
+                <p>Complete um desafio e faça upload da sua obra!</p>
+                <button class="btn btn-primary" onclick="showSection('ideas')" style="margin-top: 1rem;">Explorar Ideias</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal de Referência -->
+    <div class="modal" id="reference-modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <img class="modal-image" id="modal-image" src="" alt="Referência">
+            <div class="modal-body">
+                <h3 class="modal-title" id="modal-title">Título</h3>
+                <div class="modal-meta">
+                    <span class="modal-tag" id="modal-category">Categoria</span>
+                    <span class="modal-tag">📌 Referência</span>
+                </div>
+                <p id="modal-description" style="color: var(--text-light); margin-bottom: 1.5rem; line-height: 1.6;">Descrição</p>
+                
+                <div style="background: #f8f8f8; padding: 1.5rem; border-radius: 12px; margin-bottom: 1.5rem;">
+                    <strong style="color: var(--primary); display: block; margin-bottom: 0.5rem;">💡 Dica Profissional</strong>
+                    <p id="modal-tip" style="color: var(--text-light); margin: 0;">Técnica sugerida</p>
+                </div>
+
+                <button class="btn btn-primary" onclick="startDrawing()" style="width: 100%; padding: 1rem;">
+                    Começar Este Desenho
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">Desenho guardado com sucesso!</div>
+
+    <script>
+        // Banco de dados de ideias com imagens reais de referência
+        const drawingIdeas = [
+            {
+                id: 1,
+                category: 'character',
+                title: 'Poses Dinâmicas de Personagens',
+                description: 'Estudo de poses expressivas e movimento. Ideal para praticar anatomia e linha de ação.',
+                image: 'https://kimi-web-img.moonshot.cn/img/cdna.artstation.com/689515da8b1fddb5d880d46727b8a047a0003d52.jpg',
+                tip: 'Comece com linhas de ação simples antes de adicionar volume. Use referências de dança ou esportes.',
+                height: 'tall'
+            },
+            {
+                id: 2,
+                category: 'anatomy',
+                title: 'Estudo Anatômico de Mãos',
+                description: 'Mãos em diferentes posições e gestos. Um dos desafios mais importantes para qualquer artista.',
+                image: 'https://kimi-web-img.moonshot.cn/img/www.artfulideasclassroom.com/55055910001119c86993ea8c408b2401133b3494.jpg',
+                tip: 'Divida a mão em formas básicas: retângulo para a palma, cilindros para dedos.',
+                height: 'tall'
+            },
+            {
+                id: 3,
+                category: 'objects',
+                title: 'Natureza Morta com Frutas',
+                description: 'Composição clássica com diferentes texturas e formas orgânicas. Excelente para treinar sombras.',
+                image: 'https://kimi-web-img.moonshot.cn/img/trendyartideas.com/77cfc7d1ed1681f3174dffefdc8748430ee5145f.jpg',
+                tip: 'Observe como a luz cria sombras suaves nas formas redondas. Use graduação de tons.',
+                height: 'medium'
+            },
+            {
+                id: 4,
+                category: 'character',
+                title: 'Design de Personagem Fantasia',
+                description: 'Crie um personagem de fantasia com roupas detalhadas e acessórios únicos.',
+                image: 'https://kimi-web-img.moonshot.cn/img/images.squarespace-cdn.com/0bedc45a30c579197e9fd6497da29d4972aaa130.jpg',
+                tip: 'Pense na história do personagem antes de desenhar. Cada elemento visual deve contar algo.',
+                height: 'medium'
+            },
+            {
+                id: 5,
+                category: 'anatomy',
+                title: 'Gestos de Mãos Simplificados',
+                description: 'Estudo rápido de gestos e movimentos das mãos. Foque na essência, não nos detalhes.',
+                image: 'https://kimi-web-img.moonshot.cn/img/cms-assets.tutsplus.com/eef387c1a4cd0537e63f391ee3e485234e4c6d9d.jpg',
+                tip: 'Use formas simples e linhas fluidas. Capture o movimento em 30 segundos.',
+                height: 'medium'
+            },
+            {
+                id: 6,
+                category: 'nature',
+                title: 'Ilustração Botânica Científica',
+                description: 'Desenho detalhado de plantas com anotações. Estilo clássico de naturalistas.',
+                image: 'https://kimi-web-img.moonshot.cn/img/drawbotanical.com/04c2ae6bb0a1798015fe6b9e078cc8e8c66e6370.jpg',
+                tip: 'Use uma lupa para observar detalhes. Técnicas de pontilhismo funcionam bem para texturas.',
+                height: 'tall'
+            },
+            {
+                id: 7,
+                category: 'character',
+                title: 'Estudo de Expressões Faciais',
+                description: 'Rostos com diferentes emoções e personalidades. Pratique a comunicação através dos traços.',
+                image: 'https://kimi-web-img.moonshot.cn/img/cdnb.artstation.com/fc5d900e88e43bcbb623d7583fd38f1a1fd8d3dd.jpg',
+                tip: 'Foque nos olhos e sobrancelhas - são os principais indicadores de emoção.',
+                height: 'medium'
+            },
+            {
+                id: 8,
+                category: 'architecture',
+                title: 'Perspectiva Urbana Dramática',
+                description: 'Cidade vista de cima com perspectiva de três pontos de fuga. Desafio avançado de arquitetura.',
+                image: 'https://kimi-web-img.moonshot.cn/img/images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/76bdf8f473bbba2026acc2e6ccdfa8621a469a16.jpg',
+                tip: 'Estabeleça o horizonte e os pontos de fuga antes de começar. Use régua para linhas retas.',
+                height: 'tall'
+            },
+            {
+                id: 9,
+                category: 'nature',
+                title: 'Flor em Aquarela Detalhada',
+                description: 'Estudo botânico de uma flor com pétalas delicadas e cores vibrantes.',
+                image: 'https://kimi-web-img.moonshot.cn/img/drawbotanical.com/19d45a26da9a6a02a093efba87849e2fbc71086d.jpg',
+                tip: 'Trabalhe em camadas, começando pelos tons mais claros. Deixe o branco do papel para highlights.',
+                height: 'medium'
+            },
+            {
+                id: 10,
+                category: 'anatomy',
+                title: 'Anatomia da Mão - Tutorial',
+                description: 'Guia visual das proporções e estrutura óssea da mão humana.',
+                image: 'https://kimi-web-img.moonshot.cn/img/celcliptipsprod.s3-ap-northeast-1.amazonaws.com/7b63114962b229e6e3aefea30ca9360b59454f8b',
+                tip: 'A palma tem aproximadamente a mesma altura que o comprimento do dedo médio.',
+                height: 'medium'
+            },
+            {
+                id: 11,
+                category: 'objects',
+                title: 'Natureza Morta Clássica',
+                description: 'Arranjo tradicional com frutas, tecido e recipientes. Estudo de texturas contrastantes.',
+                image: 'https://kimi-web-img.moonshot.cn/img/spcdn.shortpixel.ai/44e5ebbaa68c34ff0f6141338b9ed0ee3e72a33e.jpg',
+                tip: 'Preste atenção nas reflexões nos objetos brilhantes e nas sombras projetadas.',
+                height: 'medium'
+            },
+            {
+                id: 12,
+                category: 'character',
+                title: 'Personagem de Fantasia - Mago',
+                description: 'Design de personagem masculino com elementos de fantasia e acessórios mágicos.',
+                image: 'https://kimi-web-img.moonshot.cn/img/cdnb.artstation.com/fdd08661dd2e280379b01620f0c5704637c99ecd.jpg',
+                tip: 'Varie a silhueta para criar interesse visual. Contraste entre formas largas e estreitas.',
+                height: 'tall'
+            },
+            {
+                id: 13,
+                category: 'nature',
+                title: 'Vida Selvagem - Tigre',
+                description: 'Retrato realista de um tigre com foco na textura da pelagem e olhos expressivos.',
+                image: 'https://kimi-web-img.moonshot.cn/img/www.alanmhunt.com/efafec70862c6cbb39a58b476b68eaf1abc9ea63.jpg',
+                tip: 'Use lápis com pontas diferentes para criar a textura do pelo. Trabalhe do fundo para frente.',
+                height: 'medium'
+            },
+            {
+                id: 14,
+                category: 'nature',
+                title: 'Pandas em Lápis',
+                description: 'Composição de dois pandas comendo bambu. Contraste interessante entre preto e branco.',
+                image: 'https://kimi-web-img.moonshot.cn/img/wildlifeartstore.b-cdn.net/4aa47f07664e3e6079e8ad637a30dbb43740a3a3.jpg',
+                tip: 'Aproveite o contraste natural dos pandas. Use borracha como ferramenta de desenho para pelos brancos.',
+                height: 'medium'
+            },
+            {
+                id: 15,
+                category: 'character',
+                title: 'Retrato Feminino Realista',
+                description: 'Estudo de rosto feminino com técnicas de sombreamento suave e detalhes precisos.',
+                image: 'https://kimi-web-img.moonshot.cn/img/www.shutterstock.com/8c77df0e5ae96da9e1cba2426376da9293ffafd0.jpg',
+                tip: 'Mantenha os lábios suaves e os olhos brilhantes. Use esfuminho para pele suave.',
+                height: 'medium'
+            }
+        ];
+
+        // Estado da aplicação
+        let currentFilter = 'all';
+        let savedDrawings = JSON.parse(localStorage.getItem('sketchHubDrawings')) || [];
+        let savedIdeas = JSON.parse(localStorage.getItem('sketchHubSavedIdeas')) || [];
+        let completedChallenges = JSON.parse(localStorage.getItem('sketchHubChallenges')) || [];
+        let currentIdeaId = null;
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', () => {
+            renderIdeas();
+            updateGallery();
+            updateStats();
+            setupDragAndDrop();
+            
+            // Configurar URL de retorno do formulário
+            document.getElementById('form-return-url').value = window.location.href;
+        });
+
+        // Renderizar ideias em masonry layout
+        function renderIdeas() {
+            const container = document.getElementById('ideas-container');
+            container.innerHTML = '';
+            
+            const filtered = currentFilter === 'all' 
+                ? drawingIdeas 
+                : drawingIdeas.filter(idea => idea.category === currentFilter);
+            
+            filtered.forEach(idea => {
+                const isSaved = savedIdeas.includes(idea.id);
+                const isCompleted = completedChallenges.includes(idea.id);
+                
+                const card = document.createElement('div');
+                card.className = 'idea-card';
+                card.innerHTML = `
+                    <div class="card-image-container">
+                        <img class="card-image" src="${idea.image}" alt="${idea.title}" loading="lazy">
+                        <button class="save-btn ${isSaved ? 'saved' : ''}" onclick="toggleSave(event, ${idea.id})">
+                            ${isSaved ? '✓ Salvo' : 'Salvar'}
+                        </button>
+                        <div class="card-overlay">
+                            <button class="overlay-btn btn-view" onclick="showReference(${idea.id})">Ver</button>
+                            <button class="overlay-btn btn-save" onclick="startDrawingFromCard(${idea.id})">Desenhar</button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <span class="card-category">${getCategoryName(idea.category)}</span>
+                        <h3 class="card-title">${idea.title}</h3>
+                        <p class="card-description">${idea.description}</p>
+                        <div class="card-actions">
+                            <button class="btn-small btn-reference" onclick="showReference(${idea.id})">
+                                👁️ Ver Referência
+                            </button>
+                            <button class="btn-small btn-complete ${isCompleted ? 'completed' : ''}" onclick="markComplete(${idea.id})" id="btn-${idea.id}">
+                                ${isCompleted ? '✓ Concluído' : '✏️ Desenhar'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function getCategoryName(cat) {
+            const names = {
+                'character': 'Personagem',
+                'anatomy': 'Anatomia',
+                'nature': 'Natureza',
+                'objects': 'Objetos',
+                'architecture': 'Arquitetura'
+            };
+            return names[cat] || cat;
+        }
+
+        // Filtrar ideias
+        function filterIdeas(category) {
+            currentFilter = category;
+            document.querySelectorAll('.filter-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            renderIdeas();
+        }
+
+        // Toggle salvar ideia
+        function toggleSave(event, id) {
+            event.stopPropagation();
+            const index = savedIdeas.indexOf(id);
+            if (index > -1) {
+                savedIdeas.splice(index, 1);
+                showToast('Removido dos salvos');
+            } else {
+                savedIdeas.push(id);
+                showToast('Ideia salva!');
+            }
+            localStorage.setItem('sketchHubSavedIdeas', JSON.stringify(savedIdeas));
+            renderIdeas();
+            updateStats();
+        }
+
+        // Mostrar referência em modal
+        function showReference(id) {
+            const idea = drawingIdeas.find(i => i.id === id);
+            if (!idea) return;
+            
+            currentIdeaId = id;
+            
+            document.getElementById('modal-image').src = idea.image;
+            document.getElementById('modal-title').textContent = idea.title;
+            document.getElementById('modal-category').textContent = getCategoryName(idea.category);
+            document.getElementById('modal-description').textContent = idea.description;
+            document.getElementById('modal-tip').textContent = idea.tip;
+            
+            document.getElementById('reference-modal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('reference-modal').classList.remove('active');
+            document.body.style.overflow = '';
+            currentIdeaId = null;
+        }
+
+        function startDrawing() {
+            if (currentIdeaId) {
+                markComplete(currentIdeaId);
+                closeModal();
+            }
+        }
+
+        function startDrawingFromCard(id) {
+            markComplete(id);
+        }
+
+        // Marcar como concluído
+        function markComplete(id) {
+            if (!completedChallenges.includes(id)) {
+                completedChallenges.push(id);
+                localStorage.setItem('sketchHubChallenges', JSON.stringify(completedChallenges));
+                
+                const btn = document.getElementById(`btn-${id}`);
+                if (btn) {
+                    btn.textContent = '✓ Concluído';
+                    btn.classList.add('completed');
+                }
+                
+                updateStats();
+                showToast('Desafio iniciado! Faça upload quando terminar.');
+                
+                setTimeout(() => {
+                    showSection('upload');
+                }, 1000);
+            } else {
+                showSection('upload');
+            }
+        }
+
+        // Navegação entre seções
+        function showSection(section) {
+            // Esconder todas
+            document.getElementById('hero').style.display = 'none';
+            document.getElementById('ideas-section').style.display = 'none';
+            document.querySelector('.filter-section').style.display = 'none';
+            document.getElementById('upload-section').classList.remove('active');
+            document.getElementById('recommend-section').classList.remove('active');
+            document.getElementById('profile-section').classList.remove('active');
+            
+            // Mostrar selecionada
+            switch(section) {
+                case 'ideas':
+                    document.getElementById('hero').style.display = 'block';
+                    document.getElementById('ideas-section').style.display = 'block';
+                    document.querySelector('.filter-section').style.display = 'block';
+                    break;
+                case 'upload':
+                    document.getElementById('upload-section').classList.add('active');
+                    break;
+                case 'recommend':
+                    document.getElementById('recommend-section').classList.add('active');
+                    break;
+                case 'profile':
+                    document.getElementById('profile-section').classList.add('active');
+                    updateGallery();
+                    break;
+            }
+            
+            window.scrollTo(0, 0);
+        }
+
+        // Setup Drag and Drop
+        function setupDragAndDrop() {
+            const uploadArea = document.getElementById('upload-area');
+            
+            uploadArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadArea.classList.add('dragover');
+            });
+            
+            uploadArea.addEventListener('dragleave', () => {
+                uploadArea.classList.remove('dragover');
+            });
+            
+            uploadArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadArea.classList.remove('dragover');
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    handleFile(files[0]);
+                }
+            });
+        }
+
+        // Upload de arquivo
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (file) handleFile(file);
+        }
+
+        function handleFile(file) {
+            if (!file.type.startsWith('image/')) {
+                showToast('Por favor, selecione uma imagem válida.');
+                return;
+            }
+            
+            if (file.size > 10 * 1024 * 1024) {
+                showToast('Imagem muito grande. Máximo 10MB.');
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                document.getElementById('preview-image').src = e.target.result;
+                document.getElementById('upload-preview').style.display = 'block';
+                document.getElementById('upload-area').style.display = 'none';
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Guardar desenho
+        function saveDrawing() {
+            const title = document.getElementById('drawing-title').value.trim() || 'Sem título';
+            const imageSrc = document.getElementById('preview-image').src;
+            
+            if (!imageSrc || imageSrc === '') {
+                showToast('Por favor, selecione uma imagem primeiro.');
+                return;
+            }
+            
+            const drawing = {
+                id: Date.now(),
+                title: title,
+                image: imageSrc,
+                date: new Date().toLocaleDateString('pt-BR'),
+                timestamp: Date.now()
+            };
+            
+            savedDrawings.unshift(drawing);
+            localStorage.setItem('sketchHubDrawings', JSON.stringify(savedDrawings));
+            
+            showToast('Desenho guardado no perfil!');
+            
+            // Reset
+            document.getElementById('upload-preview').style.display = 'none';
+            document.getElementById('upload-area').style.display = 'block';
+            document.getElementById('drawing-title').value = '';
+            document.getElementById('file-input').value = '';
+            
+            updateStats();
+            
+            setTimeout(() => {
+                showSection('profile');
+            }, 1000);
+        }
+
+        // Atualizar galeria
+        function updateGallery() {
+            const grid = document.getElementById('gallery-grid');
+            const emptyState = document.getElementById('empty-state');
+            
+            if (savedDrawings.length === 0) {
+                grid.innerHTML = '';
+                grid.style.display = 'none';
+                emptyState.style.display = 'block';
+                return;
+            }
+            
+            grid.style.display = 'block';
+            emptyState.style.display = 'none';
+            
+            grid.innerHTML = savedDrawings.map(drawing => `
+                <div class="gallery-item">
+                    <img src="${drawing.image}" alt="${drawing.title}" loading="lazy">
+                    <button class="delete-btn" onclick="deleteDrawing(${drawing.id})" title="Remover">×</button>
+                    <div class="gallery-overlay">
+                        <strong>${drawing.title}</strong>
+                        <p style="font-size: 0.85rem; margin-top: 0.25rem; opacity: 0.9;">${drawing.date}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Apagar desenho
+        function deleteDrawing(id) {
+            if (confirm('Tem certeza que deseja remover este desenho do seu portfólio?')) {
+                savedDrawings = savedDrawings.filter(d => d.id !== id);
+                localStorage.setItem('sketchHubDrawings', JSON.stringify(savedDrawings));
+                updateGallery();
+                updateStats();
+                showToast('Desenho removido.');
+            }
+        }
+
+        // Atualizar estatísticas
+        function updateStats() {
+            document.getElementById('total-drawings').textContent = savedDrawings.length;
+            document.getElementById('saved-ideas').textContent = savedIdeas.length;
+            document.getElementById('completed-challenges').textContent = completedChallenges.length;
+        }
+
+        // Toast notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Fechar modal ao clicar fora
+        document.getElementById('reference-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'reference-modal') {
+                closeModal();
+            }
+        });
+
+        // Tecla ESC para fechar modal
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
